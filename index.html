@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Ron Varghese Cherian, a second-year HITAM student into software and cloud.">
+<title>Ron Varghese Cherian | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#26323a; --muted:#5d6b75; --bg:#f3f6f5;
+  --sage:#d4e6d9; --lav:#e0daf4; --apricot:#fbe3d2; --sky:#d3e7f3; --butter:#f6edc8; --rose:#f4d9e1;
+  --sage-d:#4f7a60; --lav-d:#6a5ca8; --apricot-d:#a8643a; --sky-d:#3d7396; --butter-d:#8a7420; --rose-d:#a14a66;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15}
+a{color:inherit}
+.wrap{width:min(1040px,90%);margin:auto}
+:focus-visible{outline:3px solid var(--lav-d);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:rgba(243,246,245,.9);backdrop-filter:blur(10px);border-bottom:1px solid #dfe6e3}
+nav{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;text-decoration:none}
+.nav-links{display:flex;gap:22px;list-style:none;font-size:.95rem;color:var(--muted)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font:700 .95rem 'DM Sans',sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:rgba(38,50,58,.07)}
+.btn.fill{background:var(--ink);color:#fff}.btn.fill:hover{background:#3b4a54}
+section{padding:72px 0}
+.hero{background:var(--sage)}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;min-height:70vh}
+.hero h1{font-size:clamp(2.4rem,6vw,4.3rem);margin-bottom:18px}
+.hero p{max-width:540px;color:#3d4d45}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.badge{background:var(--butter);border-radius:28px 28px 28px 6px;padding:30px;transform:rotate(-2deg)}
+.badge b{font-family:'Fraunces',serif;font-size:1.5rem;display:block;margin-bottom:6px}
+.chip{display:inline-block;margin:10px 6px 0 0;padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:500;background:#fff8}
+h2.t{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px}
+.about{background:var(--lav)}.about p{max-width:680px}
+.edu{background:var(--sky)}
+.card{background:#ffffffb0;border-radius:18px;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skills{background:var(--apricot)}
+.skills .card h3{font-size:1.2rem}.skills .card p{color:var(--muted);font-size:.95rem}
+.projects{background:var(--butter)}
+.contact{background:var(--rose)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.links{list-style:none;margin-top:18px}.links li{margin:8px 0}.links a{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.auth{background:#fff;border-radius:22px;padding:26px}
+.tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:99px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:99px;font:700 .9rem 'DM Sans',sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--lav);color:var(--lav-d)}
+label{display:block;font-size:.85rem;font-weight:500;margin:12px 0 4px}
+input,select{width:100%;padding:11px 13px;border:1.5px solid #dbe2df;border-radius:12px;font:inherit;background:#fbfcfc}
+input:focus,select:focus{border-color:var(--lav-d);outline:0}
+.msg{min-height:22px;margin-top:12px;font-size:.9rem}.msg.err{color:var(--rose-d)}.msg.ok{color:var(--sage-d)}
+.auth .btn{width:100%;margin-top:16px}
+footer{text-align:center;padding:24px 0;color:var(--muted);font-size:.9rem}
+/* members area */
+#members{display:none}
+.m-top{background:var(--sky);padding:20px 0}
+.m-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.m-hero{background:var(--lav);padding:64px 0}
+.m-hero h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:12px}
+.m-hero p{max-width:620px}
+.m-sec{padding:52px 0}
+.m-sec:nth-of-type(odd){background:var(--bg)}
+.tal{background:var(--apricot)} .tal .card{background:#fffa}
+.int-a{background:var(--sky);border-radius:20px;padding:26px}
+.int-b{background:var(--sage);border-radius:20px;padding:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.skillrow{display:flex;justify-content:space-between;gap:12px;margin:14px 0 5px;font-weight:500}
+.bar{height:10px;border-radius:9px;background:#ffffff90;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.road{list-style:none;border-left:3px solid var(--rose-d);margin-left:8px}
+.road li{padding:0 0 22px 22px;position:relative}
+.road li::before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--rose);border:3px solid var(--rose-d)}
+.road b{font-family:'Fraunces',serif;font-size:1.1rem}
+.fun{background:var(--butter);border-radius:20px;padding:26px}
+@media(max-width:760px){.hero .wrap,.contact .wrap,.grid,.two{grid-template-columns:1fr}.nav-links{gap:12px;font-size:.82rem}.badge{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ PUBLIC SITE ============ -->
+<div id="site">
+<header><nav class="wrap">
+  <a class="logo" href="#home">Ron Varghese Cherian</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Connect</a></li>
+  </ul>
+</nav></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <h1>Hi, I'm Ron. I'm learning to build software that runs in the cloud.</h1>
+    <p>Second-year student at HITAM, Hyderabad. I code in Python, Java and C++, and I'm getting into cloud computing one service at a time.</p>
+    <div class="row"><a class="btn fill" href="#projects">See my work</a><a class="btn" href="#contact">Let's connect</a></div>
+  </div>
+  <aside class="badge">
+    <b>Currently exploring</b>
+    Software development and cloud computing.
+    <div><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">Cloud</span></div>
+  </aside>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <h2 class="t">About me</h2><p class="sub">The short version.</p>
+  <p>I'm a second-year undergraduate who likes understanding how things work under the hood, then turning that into something useful. I'm interested in software and cloud, and I'm looking for hands-on experience, internships and people to build with.</p>
+</div></section>
+
+<section class="edu" id="education"><div class="wrap">
+  <h2 class="t">Education</h2><p class="sub">Where I'm studying.</p>
+  <div class="card"><h3>Hyderabad Institute of Technology and Management (HITAM)</h3><p>Undergraduate, 2nd year. Currently studying.</p></div>
+</div></section>
+
+<section class="skills" id="skills"><div class="wrap">
+  <h2 class="t">Technical skills</h2><p class="sub">Languages I work with.</p>
+  <div class="grid">
+    <article class="card"><h3>🐍 Python</h3><p>Fundamentals and problem-solving.</p></article>
+    <article class="card"><h3>☕ Java</h3><p>Object-oriented programming and core concepts.</p></article>
+    <article class="card"><h3>⚙️ C++</h3><p>Fundamentals and logical thinking.</p></article>
+  </div>
+</div></section>
+
+<section class="projects" id="projects"><div class="wrap">
+  <h2 class="t">Projects</h2><p class="sub">Work in progress.</p>
+  <div class="card"><h3>First projects are on the way</h3><p>I'm building practical projects around software and cloud. They'll appear here and on my GitHub as they ship.</p></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2 class="t">Let's connect</h2>
+    <p>Create a free account to leave your details and unlock the full story: my talents, interests, skills and what I'm working towards.</p>
+    <ul class="links">
+      <li><a href="https://github.com/arghesecherianron80-spec" target="_blank" rel="noopener">GitHub: arghesecherianron80-spec</a></li>
+      <li><a href="https://www.linkedin.com/in/ron-varghese-cherian-ba3a0637b" target="_blank" rel="noopener">LinkedIn: Ron Varghese Cherian</a></li>
+      <li><a href="mailto:varghesecherianron80@gmail.com">varghesecherianron80@gmail.com</a></li>
+    </ul>
+  </div>
+  <div class="auth">
+    <div class="tabs" role="tablist">
+      <button class="on" id="tabUp" type="button">Sign up</button>
+      <button id="tabIn" type="button">Log in</button>
+    </div>
+    <div id="formUp">
+      <label for="n">Full name</label><input id="n" autocomplete="name">
+      <label for="e">Email</label><input id="e" type="email" autocomplete="email">
+      <label for="o">College or company</label><input id="o" autocomplete="organization">
+      <label for="p">Why are you visiting?</label>
+      <select id="p"><option>Just exploring</option><option>Recruiting</option><option>Collaboration</option><option>Fellow student</option><option>Other</option></select>
+      <label for="pw">Password (8+ characters)</label><input id="pw" type="password" autocomplete="new-password">
+      <button class="btn fill" id="goUp" type="button">Create account</button>
+    </div>
+    <div id="formIn" hidden>
+      <label for="le">Email</label><input id="le" type="email" autocomplete="email">
+      <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+      <button class="btn fill" id="goIn" type="button">Log in</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</div></section>
+</main>
+<footer>© 2026 Ron Varghese Cherian</footer>
+</div>
+
+<!-- ============ MEMBERS PAGE (after login) ============ -->
+<div id="members">
+  <div class="m-top"><div class="wrap">
+    <a class="logo" href="#">Ron Varghese Cherian</a>
+    <button class="btn" id="out" type="button">Log out</button>
+  </div></div>
+
+  <div class="m-hero"><div class="wrap">
+    <h1>Welcome, <span id="who">friend</span>.</h1>
+    <p>Thanks for stopping by. Here's the longer story behind the portfolio: what I'm good at, what I care about, and where I'm headed.</p>
+  </div></div>
+
+  <section class="m-sec tal"><div class="wrap">
+    <h2 class="t">Talents</h2><p class="sub">Things that come naturally.</p>
+    <div class="grid">
+      <div class="card"><h3>Breaking problems down</h3><p>I like turning a messy problem into small steps I can solve one by one.</p></div>
+      <div class="card"><h3>Learning fast</h3><p>New language, new tool, new cloud service: I read, try, break it, then fix it.</p></div>
+      <div class="card"><h3>Logical thinking</h3><p>Years of C++ and Java practice have trained me to think in clear, careful steps.</p></div>
+    </div>
+  </div></section>
+
+  <section class="m-sec"><div class="wrap">
+    <h2 class="t">Interests</h2><p class="sub">What keeps me up at night (in a good way).</p>
+    <div class="two">
+      <div class="int-a"><h3>💻 Software</h3><p>Writing clean programs, understanding data structures and designing things that other people can actually use.</p></div>
+      <div class="int-b"><h3>☁️ Cloud</h3><p>How apps are hosted, stored, secured and scaled on platforms like AWS, including databases such as RDS.</p></div>
+    </div>
+  </div></section>
+
+  <section class="m-sec" style="background:var(--lav)"><div class="wrap">
+    <h2 class="t">Skills</h2><p class="sub">Honest self-ratings for a second-year student.</p>
+    <div style="max-width:640px">
+      <div class="skillrow"><span>Python</span><span>Comfortable</span></div><div class="bar"><i style="width:75%;background:var(--sage-d)"></i></div>
+      <div class="skillrow"><span>Java</span><span>Comfortable</span></div><div class="bar"><i style="width:70%;background:var(--sky-d)"></i></div>
+      <div class="skillrow"><span>C++</span><span>Solid basics</span></div><div class="bar"><i style="width:65%;background:var(--apricot-d)"></i></div>
+      <div class="skillrow"><span>Cloud and databases</span><span>Just started</span></div><div class="bar"><i style="width:30%;background:var(--rose-d)"></i></div>
+    </div>
+  </div></section>
+
+  <section class="m-sec"><div class="wrap">
+    <h2 class="t">My roadmap</h2><p class="sub">The order I'm learning things in.</p>
+    <ul class="road">
+      <li><b>Strengthen the core</b><br>Data structures, algorithms and object-oriented design.</li>
+      <li><b>Build small projects</b><br>Publish them on GitHub with clear READMEs.</li>
+      <li><b>Go cloud</b><br>Deploy apps on AWS: EC2, RDS, S3 and Lambda.</li>
+      <li><b>Get real experience</b><br>Internships, open source and team projects.</li>
+    </ul>
+  </div></section>
+
+  <section class="m-sec" style="background:var(--sage)"><div class="wrap">
+    <div class="fun"><h3>Want to work together?</h3>
+      <p>I'd love to hear from you. Reach me at any of these:</p>
+      <ul class="links">
+        <li><a href="mailto:varghesecherianron80@gmail.com">varghesecherianron80@gmail.com</a></li>
+        <li><a href="https://github.com/arghesecherianron80-spec" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ron-varghese-cherian-ba3a0637b" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div></section>
+</div>
+
+<script>
+// Set this to your deployed backend URL (EC2, Elastic Beanstalk, or API Gateway)
+const API = "http://localhost:3000";
+const $ = id => document.getElementById(id);
+const msg = (t, ok) => { $("msg").textContent = t; $("msg").className = "msg " + (ok ? "ok" : "err"); };
+
+function tab(up){
+  $("formUp").hidden = !up; $("formIn").hidden = up;
+  $("tabUp").classList.toggle("on", up); $("tabIn").classList.toggle("on", !up); msg("");
+}
+$("tabUp").onclick = () => tab(true);
+$("tabIn").onclick = () => tab(false);
+
+async function call(path, body){
+  const r = await fetch(API + path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const d = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(d.error || "Something went wrong. Try again.");
+  return d;
+}
+function showMembers(name){
+  $("who").textContent = name; $("site").style.display = "none";
+  $("members").style.display = "block"; window.scrollTo(0,0);
+}
+$("goUp").onclick = async () => {
+  try{
+    msg("Creating your account...", true);
+    const d = await call("/api/register", {name:$("n").value, email:$("e").value, organization:$("o").value, purpose:$("p").value, password:$("pw").value});
+    sessionStorage.setItem("token", d.token); sessionStorage.setItem("name", d.name); showMembers(d.name);
+  }catch(e){ msg(e.message); }
+};
+$("goIn").onclick = async () => {
+  try{
+    msg("Logging in...", true);
+    const d = await call("/api/login", {email:$("le").value, password:$("lp").value});
+    sessionStorage.setItem("token", d.token); sessionStorage.setItem("name", d.name); showMembers(d.name);
+  }catch(e){ msg(e.message); }
+};
+$("out").onclick = () => { sessionStorage.clear(); $("members").style.display="none"; $("site").style.display="block"; msg(""); };
+
+// Restore session after refresh
+(async () => {
+  const t = sessionStorage.getItem("token"); if(!t) return;
+  try{
+    const r = await fetch(API + "/api/me", {headers:{Authorization:"Bearer " + t}});
+    if(r.ok){ const d = await r.json(); showMembers(d.name); } else sessionStorage.clear();
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
